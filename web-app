@@ -16,3 +16,9 @@ EOF
 mariadb -u web -pP@ssw0rd -D webdb < /mnt/web/dump.sql
 
 mariadb -u root -D webdb -e "SHOW TABLES;"
+
+sed -i 's/\$username = .*/$username = "web";/' /var/www/html/index.php
+sed -i 's/\$password = .*/$password = "P@ssw0rd";/' /var/www/html/index.php
+sed -i 's/\$dbname = .*/$dbname = "webdb";/' /var/www/html/index.php
+
+systemctl enable --now httpd2
