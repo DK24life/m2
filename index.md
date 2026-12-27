@@ -9,7 +9,7 @@ ssh root@172.16.2.1
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-chrony | bash
 ```
 
-### HQ-RTR
+## HQ-RTR
 ```text
 ssh admin@10.10.10.1
 conf t
@@ -20,7 +20,7 @@ ip nat source static tcp 172.16.1.2 2027 192.168.100.2 2027
 write memory
 ```
 
-### BR-RTR
+## BR-RTR
 ```text
 ssh admin@10.10.10.2
 conf t
@@ -37,7 +37,7 @@ write memory
 show ntp status
 ```
 
-### HQ-SRV
+## HQ-SRV
 ```text
 ssh -p 2026 root@10.10.100.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh | bash
@@ -45,6 +45,16 @@ lsblk (check)
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_nfs.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/web-app | bash
 ```
+
+## HQ-CLI
+```bash
+ssh root@10.10.200.2
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli | bash
+```
+
+
+
+
 
 <details>
 <summary><b>Исходный код (<code>setup_raid.sh</code>) — нажмите, чтобы развернуть</b></summary>
