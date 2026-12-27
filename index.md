@@ -36,7 +36,7 @@ show ntp status
 ssh -p 2026 root@10.10.100.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
 lsblk (check)
-curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_nfs.sh
 ```
 
 <details>
