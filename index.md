@@ -4,7 +4,6 @@ title: Module 2
 ---
 
 ### HQ-RTR
-
 ```text
 ssh admin@10.10.10.1
 conf t
@@ -16,6 +15,7 @@ write memory
 ```
 
 ### BR-RTR
+```text
 ssh admin@10.10.10.2
 conf t
 #security none
@@ -29,14 +29,13 @@ show ip nat translations (check)
 ntp server 172.16.2.1
 write memory
 show ntp status
+```
 
 ### HQ-SRV
+```text
 ssh -p 2026 root@10.10.100.2
-```bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
-```
 lsblk (check)
-```bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
 ```
 
