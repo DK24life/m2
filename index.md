@@ -3,6 +3,11 @@ layout: default
 title: Module 2
 ---
 
+## ISP
+```bash
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-chrony | bash
+```
+
 ### HQ-RTR
 ```text
 ssh admin@10.10.10.1
