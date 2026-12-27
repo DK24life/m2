@@ -10,7 +10,7 @@ PASS='P@ssw0rd'
 
 # 1. Установка apache2-utils (включает утилиту htpasswd)
 apt-get update
-apt-get install -y apache2-utils
+apt-get install -y apache2
 
 # 2. Создание файла .htpasswd и добавление пользователя в неинтерактивном режиме (-b)
 htpasswd -cb "$HTPASSWD_FILE" "$USER" "$PASS"
