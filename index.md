@@ -16,7 +16,7 @@ cat << 'EOF' >> /etc/hosts
 EOF
 
 cat /etc/hosts
-
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-setup_auth.sh | bash
 ```
 
 ## HQ-RTR
