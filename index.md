@@ -61,6 +61,7 @@ curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/web-app.
 ssh -p 2026 root@10.20.20.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-srv-ansible.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-srv-docker.sh | bash
+docker compose ps (docker compose down -v; docker compose up -d)
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-srv-samba.sh | bash
 kinit Administrator@AU-TEAM.IRPO
 klist
