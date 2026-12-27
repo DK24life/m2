@@ -67,6 +67,7 @@ GUI проверка
 HQ-SRV# ls /raid/nfs
 
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba1.sh | bash
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba2.sh | bash
 ```
 
 
