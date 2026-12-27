@@ -65,6 +65,8 @@ GUI проверка
 10.10.100.2
 Домашний каталог > Переход > Адрес... > /mnt/nfs (create file)
 HQ-SRV# ls /raid/nfs
+
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba1.sh | bash
 ```
 
 
