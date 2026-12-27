@@ -5,6 +5,7 @@ title: Module 2
 
 ## ISP
 ```bash
+ssh root@172.16.2.1
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-chrony | bash
 ```
 
