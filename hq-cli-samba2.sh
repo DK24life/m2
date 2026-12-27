@@ -18,7 +18,13 @@ Cmnd_Alias SHELLCMD = /bin/cat, /bin/grep, /usr/bin/id
 %wheel ALL=(ALL:ALL) SHELLCMD
 EOF
 
-chmod 0440 /etc/sudoers.d/hq-wheel
+# Закомментировать и алиас, и правило в /etc/sudoers
+sed -i 's/^User_Alias.*WHEEL_USERS/# &/g' /etc/sudoers
+sed -i 's/^%wheel/# %wheel/g' /etc/sudoers
+sed -i 's/^WHEEL_USERS/# WHEEL_USERS/g' /etc/sudoers
+
+# Права 0400 специально для ALT Linux
+chmod 0400 /etc/sudoers.d/hq-wheel
 
 # Проверка синтаксиса sudoers
 visudo -c
