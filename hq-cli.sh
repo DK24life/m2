@@ -1,6 +1,6 @@
 set -e
 apt-get update
-apt-get install -y yandex-browser-stable nfs-client nfs-utils
+apt-get install -y yandex-browser-stable nfs-clients nfs-utils
 mkdir /mnt/nfs
 chmod 777 /mnt/nfs
 
