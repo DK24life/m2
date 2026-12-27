@@ -7,6 +7,16 @@ title: Module 2
 ```bash
 ssh root@172.16.2.1
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-chrony.sh | bash
+
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-setup_nginx.sh | bash
+на HQ-CLI edit hosts
+cat << 'EOF' >> /etc/hosts
+172.16.1.1      web.au-team.irpo
+172.16.2.1      docker.au-team.irpo
+EOF
+
+cat /etc/hosts
+
 ```
 
 ## HQ-RTR
