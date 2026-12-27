@@ -2,7 +2,7 @@
 layout: default
 title: Module 2
 ---
-
+Настройка выполняется с BR-CLI
 ## ISP
 ```bash
 ssh root@172.16.2.1
@@ -70,6 +70,17 @@ HQ-SRV# ls /raid/nfs
 
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba1.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba2.sh | bash
+hquser1:P@ssw0rd
+sudo id
+sudo cat /etc/hosts
+sudo grep '127.0.0.1' /etc/hosts
+sudo su -
+```
+
+## BR-CLI (c HQ-CLI)
+```bash
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-cli-samba1.sh | bash
+bruser1:P@ssw0rd
 ```
 
 
