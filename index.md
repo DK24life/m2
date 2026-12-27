@@ -46,10 +46,20 @@ curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_nf
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/web-app.sh | bash
 ```
 
+## BR-SRV
+```bash
+```
+
 ## HQ-CLI
 ```bash
 ssh root@10.10.200.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli.sh | bash
+
+GUI проверка
+Интернет > Yandex Browser
+10.10.100.2
+Домашний каталог > Переход > Адрес... > /mnt/nfs (create file)
+HQ-SRV# ls /raid/nfs
 ```
 
 
