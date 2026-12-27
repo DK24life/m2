@@ -12,3 +12,9 @@ mkdir -p /raid
 echo "/dev/md0 /raid ext4 defaults 0 0" >> /etc/fstab
 
 mount -av
+
+sed -i 's|^pool pool\.ntp\.org iburst$|#pool pool.ntp.org iburst\nserver 172.16.1.1 iburst|' /etc/chrony.conf
+
+systemctl restart chronyd
+sleep 3
+chronyc sources
