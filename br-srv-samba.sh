@@ -6,7 +6,7 @@ set -e
 # === ПАРАМЕТРЫ ДОМЕНА (из скриншота) ===
 REALM="AU-TEAM.IRPO"
 DOMAIN="AU-TEAM"
-DNS_FORWARDER="192.168.100.2"
+DNS_FORWARDER="10.10.100.2"
 ADMIN_PASS="P@ssw0rd"
 
 echo "[1/7] Обновление списка пакетов и установка Samba DC..."
