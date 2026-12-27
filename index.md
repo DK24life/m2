@@ -4,6 +4,8 @@ title: Module 2
 ---
 
 ### HQ-RTR
+
+```text
 ssh admin@10.10.10.1
 conf t
 #security none
@@ -11,6 +13,7 @@ conf t
 ip nat source static tcp 172.16.1.2 8080 192.168.100.2 8080
 ip nat source static tcp 172.16.1.2 2027 192.168.100.2 2027
 write memory
+```
 
 ### BR-RTR
 ssh admin@10.10.10.2
