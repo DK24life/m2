@@ -34,9 +34,9 @@ show ntp status
 ### HQ-SRV
 ```text
 ssh -p 2026 root@10.10.100.2
-curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh | sudo bash
 lsblk (check)
-curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_nfs.sh
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_nfs.sh | sudo bash
 ```
 
 <details>
