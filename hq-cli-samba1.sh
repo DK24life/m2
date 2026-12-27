@@ -36,6 +36,6 @@ apt-get install -y task-auth-ad-sssd libnss-role
 
 echo "4. Ввод машины в домен Active Directory (SSSD)..."
 # CLI-команда, выполняющая то же самое, что и ЦУС -> Аутентификация
-system-auth write ad "$DOMAIN" "hq-cli" "WORKGROUP" "$ADMIN_USER" "$ADMIN_PASS"
+system-auth write ad "$DOMAIN" "hq-cli" "AU-TEAM" "$ADMIN_USER" "$ADMIN_PASS"
 
 echo "Настройка завершена. Перезагрузите систему (reboot) и запустите hq-cli-samba2.sh"
