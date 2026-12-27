@@ -1,0 +1,18 @@
+set -e
+
+apt-get install -y lamp-server
+mount /dev/sr0 /mnt/
+cp /mnt/web/index.php /var/www/html
+cp /mnt/web/logo.png /var/www/html
+systemctl enable --now mariadb
+
+mariadb -u root <<EOF
+CREATE DATABASE webdb;
+CREATE USER 'web'@'localhost' IDENTIFIED BY 'P@ssw0rd';
+GRANT ALL PRIVILEGES ON webdb.* TO 'web'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+EOF
+
+mariadb -u web -pP@ssw0rd -D webdb < /mnt/web/dump.sql
+
+mariadb -u root -D webdb -e "SHOW TABLES;"
