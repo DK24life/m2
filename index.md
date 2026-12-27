@@ -27,8 +27,8 @@ conf t
 #security none
 #write memory
 
-ip nat source static tcp 172.16.2.2 8080 192.168.100.2 8080
-ip nat source static tcp 172.16.2.2 2027 192.168.100.2 2027
+ip nat source static tcp 10.20.20.2 8080 172.16.2.2 8080
+ip nat source static tcp 10.20.20.2 2026 172.16.2.2 2026
 
 show ip nat translations (check)
 
