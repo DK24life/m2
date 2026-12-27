@@ -19,9 +19,9 @@ services:
     ports:
       - "3306:3306"
     environment:
-      DB_USER: maria
-      DB_PASS: P@ssw0rd
-      DB_NAME: mariadb
+      MARIADB_USER: maria
+      MARIADB_PASSWORD: P@ssw0rd
+      MARIADB_DATABASE: mariadb
       MARIADB_ROOT_PASSWORD: P@ssw0rd
 
   app:
@@ -31,7 +31,7 @@ services:
     ports:
       - "8080:8000"
     environment:
-      DB_HOST: "10.20.20.2"
+      DB_HOST: "database"
       DB_PORT: "3306"
       DB_NAME: mariadb
       DB_USER: maria
