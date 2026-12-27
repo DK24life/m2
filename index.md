@@ -1,32 +1,44 @@
 ---
 layout: default
-title: Автоматическая настройка RAID 0 в Linux
+title: Module 2
 ---
 
-# Автоматическая настройка RAID 0 (`/dev/md0`)
+### HQ-RTR
+ssh admin@10.10.10.1
+conf t
+#security none
+#write memory
+ip nat source static tcp 172.16.1.2 8080 192.168.100.2 8080
+ip nat source static tcp 172.16.1.2 2027 192.168.100.2 2027
+write memory
 
-Этот Bash-скрипт полностью автоматизирует создание программного массива **RAID 0** (чередование) из двух блочных устройств, форматирование в `ext4` и настройку автоматического монтирования при загрузке системы.
+### BR-RTR
+ssh admin@10.10.10.2
+conf t
+#security none
+#write memory
 
-> ⚠️ **Внимание:** Все данные на дисках `/dev/vdb` и `/dev/vdc` будут безвозвратно удалены. Перед запуском убедитесь, что имена дисков в вашей системе совпадают.
+ip nat source static tcp 172.16.2.2 8080 192.168.100.2 8080
+ip nat source static tcp 172.16.2.2 2027 192.168.100.2 2027
 
-## Быстрый запуск
+show ip nat translations (check)
 
-Выполните следующую команду в терминале от имени пользователя с правами `sudo`:
+ntp server 172.16.2.1
+write memory
+show ntp status
 
+### HQ-SRV
+ssh -p 2026 root@10.10.100.2
 ```bash
-curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
+```
+lsblk (check)
+```bash
+curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/setup_raid.sh
 ```
 
-## Что делает скрипт
-
-1. **Проверяет права доступа** — завершает работу, если скрипт запущен не от имени `root`.
-2. **Устанавливает `mdadm`** — обновляет списки пакетов `apt` и устанавливает утилиту управления RAID без интерактивных запросов.
-3. **Собирает RAID 0** — объединяет диски `/dev/vdb` и `/dev/vdc` в массив `/dev/md0`.
-4. **Сохраняет конфигурацию** — записывает параметры массива в `/etc/mdadm/mdadm.conf` и обновляет `initramfs`, чтобы система видела массив при перезагрузке.
-5. **Создает файловую систему** — форматирует `/dev/md0` в `ext4`.
-6. **Настраивает автомонтирование** — создает директорию `/raid`, добавляет запись в `/etc/fstab` (с проверкой на дубликаты) и монтирует раздел.
-
-## Исходный код (`setup_raid.sh`)
+<details>
+<summary><b>Исходный код (<code>setup_raid.sh</code>) — нажмите, чтобы развернуть</b></summary>
 
 ```bash
 #!/bin/bash
@@ -66,3 +78,5 @@ fi
 # 7. Применение настроек монтирования
 mount -av
 ```
+
+</details>
