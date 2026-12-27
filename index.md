@@ -97,7 +97,7 @@ bruser1:P@ssw0rd
 
 
 
-
+<!--
 <details>
 <summary><b>Исходный код (<code>setup_raid.sh</code>) — нажмите, чтобы развернуть</b></summary>
 
@@ -141,3 +141,4 @@ mount -av
 ```
 
 </details>
+-->
