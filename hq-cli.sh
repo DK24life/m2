@@ -8,5 +8,5 @@ mount -av
 
 sed -i 's|^pool pool\.ntp\.org iburst$|#pool pool.ntp.org iburst\nserver 172.16.1.1 iburst|' /etc/chrony.conf
 systemctl restart chronyd
-sleep 5
+sleep 6
 chronyc sources
