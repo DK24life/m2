@@ -15,8 +15,8 @@ ssh admin@10.10.10.1
 conf t
 #security none
 #write memory
-ip nat source static tcp 172.16.1.2 8080 192.168.100.2 8080
-ip nat source static tcp 172.16.1.2 2027 192.168.100.2 2027
+ip nat source static tcp 10.10.100.2 80 172.16.1.2 8080 
+ip nat source static tcp 10.10.100.2 2026 172.16.1.2 2026
 write memory
 ```
 
