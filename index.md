@@ -54,11 +54,6 @@ ssh root@10.10.200.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba1.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba2.sh | bash
-cat << 'EOF' >> /etc/hosts
-172.16.1.1      web.au-team.irpo
-172.16.2.1      docker.au-team.irpo
-EOF
-cat /etc/hosts
 
 Итоговые проверки в GUI
 hquser1:P@ssw0rd
