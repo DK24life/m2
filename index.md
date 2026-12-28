@@ -70,5 +70,6 @@ HQ-SRV# ls /raid/nfs
 ```bash
 ssh root@10.20.30.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-cli-samba1.sh | bash
+
 bruser1:P@ssw0rd
 ```
