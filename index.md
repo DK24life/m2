@@ -86,5 +86,3 @@ kinit Administrator@AU-TEAM.IRPO
 klist
 lsblk (check)
 ```
-</details>
--->
