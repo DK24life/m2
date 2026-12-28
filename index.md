@@ -9,13 +9,7 @@ ssh root@172.16.2.1
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-chrony.sh | bash
 
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-setup_nginx.sh | bash
-на HQ-CLI edit hosts
-cat << 'EOF' >> /etc/hosts
-172.16.1.1      web.au-team.irpo
-172.16.2.1      docker.au-team.irpo
-EOF
 
-cat /etc/hosts
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/isp-setup_auth.sh | bash
 ```
 
@@ -72,20 +66,23 @@ curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/br-srv-s
 ```bash
 ssh root@10.10.200.2
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli.sh | bash
-
-GUI проверка
-Интернет > Yandex Browser
-10.10.100.2
-Домашний каталог > Переход > Адрес... > /mnt/nfs (create file)
-HQ-SRV# ls /raid/nfs
-
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba1.sh | bash
 curl -sSL https://raw.githubusercontent.com/DK24life/m2/refs/heads/main/hq-cli-samba2.sh | bash
+cat << 'EOF' >> /etc/hosts
+172.16.1.1      web.au-team.irpo
+172.16.2.1      docker.au-team.irpo
+EOF
+cat /etc/hosts
+
+Итоговые проверки в GUI
 hquser1:P@ssw0rd
 sudo id
 sudo cat /etc/hosts
 sudo grep '127.0.0.1' /etc/hosts
 sudo su -
+Домашний каталог > Переход > Адрес... > /mnt/nfs (create file)
+HQ-SRV# ls /raid/nfs
+Интернет > Yandex Browser > http://web.au-team.irpo, http://docker.au-team.irpo
 ```
 
 ## BR-CLI (c HQ-CLI)
